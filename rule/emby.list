@@ -1,19 +1,19 @@
 # > 公益
-DOMAIN,hka-emby.aliz.work
+hka-emby.aliz.work
 #Temby硬盘服
-DOMAIN-SUFFIX,285286.xyz
++.285286.xyz
 #hkemby
-Domain-Suffix,e.beupisp.com
-Domain-Suffix,emby.bangumi.ca
++.e.beupisp.com
++.emby.bangumi.ca
 
 #海豚
-DOMAIN-Suffix,movie.barrybarry.top
++.movie.barrybarry.top
 
 #墨云阁
-DOMAIN-Suffix,mobaiemby.site
-DOMAIN-SUFFIX,embys.bbroot.com
-DOMAIN-SUFFIX,xiaoheixh.de
++.mobaiemby.site
++.embys.bbroot.com
++.xiaoheixh.de
 
 #营养快线
-DOMAIN-Suffix,yykx.top
-DOMAIN-SUFFIX,18av-302.javstrm-worker.workers.dev
++.yykx.top
++.18av-302.javstrm-worker.workers.dev
