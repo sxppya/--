@@ -1,6 +1,7 @@
 # Fork of AWAvenue Ads Rule (TG-Twilight/AWAvenue-Ads-Rule) v1.7.9-release
 # Removed QQ Music related rules (tencentmusic.com / music.qq.com / y.qq.com, 10 rules)
 # Removed Pangle SDK and Douyin/ByteDance series rules (61 rules)
+# Manual additions: fxltsbl.com, zzhc.vnet.cn, typdm.tydevice.com, dm.wo.com.cn
 # Source for rule/ads.mrs, built by GitHub Actions (.github/workflows/ads-mrs.yml)
 
 payload:
@@ -338,6 +339,7 @@ payload:
   - 'de.tynt.com'
   - 'diagnosis.ad.xiaomi.com'
   - 'dlogs.bwton.com'
+  - 'dm.wo.com.cn'
   - 'domain.aishengji.com'
   - 'doubleclick-cn.net'
   - 'download.changhong.upgrade2.huan.tv'
@@ -375,6 +377,7 @@ payload:
   - 'fp-it.fengkongcloud.com'
   - 'frontend-perf-service.e.kuaishou.com'
   - 'fxgate.baidu.com'
+  - 'fxltsbl.com'
   - 'g-adnet.hiaiabc.com'
   - 'g-staic.ganjingworld.com'
   - 'g.cn.miaozhen.com'
@@ -804,6 +807,7 @@ payload:
   - 'tx-kmpaudio.pull.yximgs.com'
   - 'tx-p2p-pull.live-voip.com'
   - 'tx-p2p-v2.pull.yximgs.com'
+  - 'typdm.tydevice.com'
   - 'tytx.m.cn.miaozhen.com'
   - 'tz.sec.xiaomi.com'
   - 'uapi.ads.heytapmobi.com'
@@ -913,3 +917,4 @@ payload:
   - '+.vlion.cn'
   - '+.yfanads.com'
   - '+.zhangyuyidong.cn'
+  - 'zzhc.vnet.cn'
