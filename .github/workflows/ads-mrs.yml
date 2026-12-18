@@ -1,9 +1,12 @@
-name: Build ads.mrs
+name: Build rule mrs
 
 on:
   push:
     paths:
       - 'rule/ads.yaml'
+      - 'rule/emby.list'
+      - 'rule/DY.list'
+      - 'rule/private.list'
       - '.github/workflows/ads-mrs.yml'
   workflow_dispatch:
 
@@ -20,17 +23,21 @@ jobs:
           curl -fsSL -o mihomo.gz https://github.com/MetaCubeX/mihomo/releases/download/v1.19.16/mihomo-linux-amd64-v1.19.16.gz
           gzip -df mihomo.gz
           chmod +x mihomo
-      - name: Convert ads.yaml to ads.mrs
-        run: ./mihomo convert-ruleset domain yaml rule/ads.yaml rule/ads.mrs
-      - name: Commit ads.mrs if changed
+      - name: Convert rule sources to mrs
+        run: |
+          ./mihomo convert-ruleset domain yaml rule/ads.yaml rule/ads.mrs
+          ./mihomo convert-ruleset domain text rule/emby.list rule/emby.mrs
+          ./mihomo convert-ruleset domain text rule/DY.list rule/DY.mrs
+          ./mihomo convert-ruleset domain text rule/private.list rule/private.mrs
+      - name: Commit mrs if changed
         run: |
           rm -f mihomo
-          if git ls-files --error-unmatch rule/ads.mrs >/dev/null 2>&1 && git diff --quiet -- rule/ads.mrs; then
-            echo "ads.mrs unchanged"
+          git add rule/ads.mrs rule/emby.mrs rule/DY.mrs rule/private.mrs
+          if git diff --cached --quiet; then
+            echo "mrs unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rule/ads.mrs
-          git commit -m "ads.mrs: rebuild from ads.yaml"
+          git commit -m "rule mrs: rebuild from sources"
           git push
