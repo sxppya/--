@@ -115,3 +115,5 @@ stun.*.cn
 stun.*.*.cn
 #Steam 国内 CDN
 alibaba.cdn.steampipe.steamcontent.com
+#家里中转 DDNS
+h7k2.katip.top
