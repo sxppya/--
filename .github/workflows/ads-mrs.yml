@@ -7,6 +7,8 @@ on:
       - 'rule/emby.list'
       - 'rule/DY.list'
       - 'rule/private.list'
+      - 'rule/fakeipfilter-cn.list'
+      - 'rule/fakeipfilter-!cn.list'
       - '.github/workflows/ads-mrs.yml'
   workflow_dispatch:
 
@@ -29,10 +31,12 @@ jobs:
           ./mihomo convert-ruleset domain text rule/emby.list rule/emby.mrs
           ./mihomo convert-ruleset domain text rule/DY.list rule/DY.mrs
           ./mihomo convert-ruleset domain text rule/private.list rule/private.mrs
+          ./mihomo convert-ruleset domain text rule/fakeipfilter-cn.list 'rule/fakeipfilter-cn.mrs'
+          ./mihomo convert-ruleset domain text 'rule/fakeipfilter-!cn.list' 'rule/fakeipfilter-!cn.mrs'
       - name: Commit mrs if changed
         run: |
           rm -f mihomo
-          git add rule/ads.mrs rule/emby.mrs rule/DY.mrs rule/private.mrs
+          git add rule/ads.mrs rule/emby.mrs rule/DY.mrs rule/private.mrs rule/fakeipfilter-cn.mrs 'rule/fakeipfilter-!cn.mrs'
           if git diff --cached --quiet; then
             echo "mrs unchanged"
             exit 0
